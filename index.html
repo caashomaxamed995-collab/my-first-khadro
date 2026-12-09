@@ -1,1 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Website | Home</title>
 
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fc;
+    color: #142b50;
+}
+
+nav {
+    background: #10264b;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    color: white;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #f5b942;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #f5b942;
+}
+
+.hero {
+    min-height: 530px;
+    background: linear-gradient(120deg, #10264b, #244e83);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 40px 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.btn {
+    background: #f5b942;
+    color: #10264b;
+    padding: 15px 30px;
+    border-radius: 8px;
+    border: none;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: white;
+}
+
+.services {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.services h2 {
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    width: 270px;
+    padding: 35px 25px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px #00000012;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card h3 {
+    color: #bd8521;
+    margin-bottom: 15px;
+}
+
+.card p {
+    line-height: 1.7;
+    color: #64748b;
+}
+
+footer {
+    background: #10264b;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.modal-box {
+    background: white;
+    padding: 35px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    border-radius: 15px;
+    animation: show .3s ease;
+}
+
+.modal-box h2 {
+    margin-bottom: 15px;
+}
+
+.close {
+    margin-top: 25px;
+}
+
+@keyframes show {
+    from {transform: scale(.7); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+}
+
+@media(max-width:600px) {
+    nav {
+        flex-direction: column;
+        gap: 18px;
+    }
+    nav a {
+        margin: 0 10px;
+    }
+    .hero h1 {
+        font-size: 34px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">MY<span>WEBSITE.</span></div>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div>
+        <h1>Welcome To Our Website</h1>
+        <p>
+            Discover our services and explore new opportunities.
+            We are here to make your experience amazing.
+        </p>
+        <button class="btn" onclick="openModal()">Learn More</button>
+        <a href="contact.html" class="btn">Contact Us</a>
+    </div>
+</section>
+
+<section class="services">
+    <h2>Our Services</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>01. Quality</h3>
+            <p>We provide excellent services with quality and professionalism.</p>
+        </div>
+
+        <div class="card">
+            <h3>02. Innovation</h3>
+            <p>We believe in creative ideas and modern solutions.</p>
+        </div>
+
+        <div class="card">
+            <h3>03. Support</h3>
+            <p>We are always ready to help and support our visitors.</p>
+        </div>
+    </div>
+</section>
+
+<div class="modal" id="myModal" onclick="outsideClose(event)">
+    <div class="modal-box">
+        <h2>Welcome!</h2>
+        <p>Thank you for visiting our website. We are happy to have you here.</p>
+        <button class="btn close" onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 My Website. All Rights Reserved.</p>
+</footer>
+
+<script>
+function openModal() {
+    document.getElementById("myModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("myModal").style.display = "none";
+}
+
+function outsideClose(event) {
+    if(event.target.id === "myModal") closeModal();
+}
+</script>
+
+</body>
+</html>
